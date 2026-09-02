@@ -1,0 +1,62 @@
+/* Criar a Tabela funcionario */
+
+	create table funcionario(
+		idFuncionario Serial not null,
+		nomeFuncionario varchar(40),
+		endFuncionario varchar(50),
+		telefoneFuncionario char(11),
+		dnFuncionario date,
+		salFuncionario decimal(9,2),
+		constraint pk_funcionario primary key (idFuncionario)
+
+	);
+
+/*Deletar/ apagar a tabela funcionario*/
+
+drop table funcionario;
+
+/*Alter table "abloblinha, albelto ainstlein"- Cebolacio */
+
+/*Adicionar um campo na tabela*/
+
+alter table funcionario add cpfFuncionario char (11);
+
+/*Alterar o nome de um campo da tabela*/
+
+alter table funcionario rename dnFuncionario to datanascFuncionario;
+
+
+ /*Excluit um campo de uma tabela*/
+
+ alter table funcionario drop telefoneFuncionario;
+
+ /*Alterar o tipo de dado de um campo da tabela*/
+
+ Alter table funcionario alter nomeFuncionario type varchar(50);
+
+ /*Comandos DML*/
+
+ /*Inserindo registros na tabela - comando INSERT*/
+
+ insert into funcionario(nomeFUncionario, endFuncionario, telefoneFuncionario, dnFuncionario, salFuncionario) 
+ values ('Lucas tonny Hilario Suana', 'Rua daniel ventura', 17996272753, '2010-06-02' ,18459.00);
+ insert into funcionario(nomeFUncionario, endFuncionario, telefoneFuncionario, dnFuncionario, salFuncionario) 
+ values ('Giovannny Otto Hilario Suana', 'Rua daniel ventura', 17988654910, '2010-02-05' ,184.00);
+
+
+ /*Alterando registros de uma tabela - Comando UPDATE*/
+
+ update funcionario set endFuncionario = 'Avenida dos Bandeirantes' where idFuncionario=4;
+
+ update funcionario set endFuncionario = 'Rua Pablo Esscobar', dnFuncionario= '2009-07-01' where idFuncionario=2;
+ update funcionario set salFuncionario = '100.00' where idFuncionario=4;
+
+
+/*Deletando o registro  de uma tabela*/
+
+delete from funcionario where idFuncionario =2;
+ /*CUIDADO. ISSO EXCLUI TODOS OS FUNCIONARIOS*/
+ delete from funcionario
+ /*CUIDADO*/
+ select * from funcionario
+
